@@ -21,6 +21,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import {
+  downloadExpired,
   MischiefError,
   billingOutcome,
   createBatchGuard,
@@ -208,13 +209,16 @@ export function stopReason(cause: unknown): string {
     : `Submits kept failing (${message(cause)}), so OpenRouter may be down or rate limiting. Check https://openrouter.ai/activity for failed submits that were billed, then run again later.`;
 }
 
-/** True only when OpenRouter says the job is over: failed, cancelled or expired, or its output is gone (410). */
+/**
+ * True only when OpenRouter says the job is over: failed, cancelled or expired, or its output is
+ * gone (a 410, or a download error after the job's expires_at). Resuming such a job can never work.
+ */
 export function isTerminal(err: unknown): boolean {
   if (!(err instanceof MischiefError)) return false;
   if (err.phase === "job") return true;
   const status = err.job?.status;
   if (status === "failed" || status === "cancelled" || status === "expired") return true;
-  return err.status === 410;
+  return err.status === 410 || downloadExpired(err);
 }
 
 /** Counts and money over a set of cells. Spent counts done and failed cells; in flight is what submitted jobs will cost. */

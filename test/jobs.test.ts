@@ -5,7 +5,7 @@ import { mkdtemp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { MischiefError, type VideoJob } from "../src/mischief.ts";
-import { runCells, totals, type Engine, type JobCell } from "../src/app/jobs.ts";
+import { isTerminal, runCells, totals, type Engine, type JobCell } from "../src/app/jobs.ts";
 
 const settings = { duration: 3 as const, resolution: "480p" as const };
 const job = (id: string, extra: Partial<VideoJob> = {}): VideoJob => ({ id, polling_url: `https://openrouter.ai/api/v1/videos/${id}`, status: "pending", ...extra });
@@ -158,4 +158,13 @@ test("failed cells are skipped unless retryFailed", async () => {
   await run(list, second.e, true);
   assert.equal(second.calls.submits, 1);
   assert.equal(list[1]!.status, "done");
+});
+
+test("a download error after the job's expires_at is terminal, so the cell is not retried forever", () => {
+  const job = { id: "j1", polling_url: "/api/v1/videos/j1", status: "completed" as const, usage: { cost: 0.025 } };
+  const after = new MischiefError("OpenRouter 403 on GET /content", 403, undefined, { ...job, expires_at: 1 }, "download");
+  const before = new MischiefError("OpenRouter 403 on GET /content", 403, undefined, { ...job, expires_at: Date.now() / 1000 + 3600 }, "download");
+  assert.equal(isTerminal(after), true, "past expires_at: the output is gone");
+  assert.equal(isTerminal(before), false, "still within expires_at: resume it");
+  assert.equal(isTerminal(new MischiefError("Not found", 404, undefined, job, "download")), false, "a bare 404 stays resumable");
 });
