@@ -11,7 +11,8 @@
  *
  * A submit rejected with a 4xx leaves the cell planned (nothing was billed). Any error after
  * submit that is not terminal (timeout, 429, 5xx, network) leaves it submitted, so the next
- * run polls the same job instead of paying for a new one.
+ * run polls the same job instead of paying for a new one. A job that completed but whose clip
+ * can no longer be downloaded (410) is failed and still counted as spent: it was billed.
  *
  * The caller owns where cells are stored: pass a save() that writes them, and it is called
  * after every state change, before anything else happens.
@@ -122,8 +123,11 @@ export async function processCell(cell: JobCell, opts: CellOptions): Promise<voi
   } else {
     job = { id: cell.job_id!, polling_url: cell.polling_url!, status: "pending" };
   }
+  // Set once the job reports completed: from then on it is billed, even if the download fails.
+  let completed: VideoJob | undefined;
   try {
     const done = await engine.poll(job, opts.client);
+    completed = done;
     const video = await engine.download(done, opts.client);
     const clip = join("clips", `${cell.id}.mp4`);
     await mkdir(dirname(join(opts.dir, clip)), { recursive: true });
@@ -134,8 +138,11 @@ export async function processCell(cell: JobCell, opts: CellOptions): Promise<voi
     const terminal = isTerminal(err);
     const resumable = resumableJob(err);
     if (resumable && !terminal) Object.assign(cell, { job_id: resumable.id, polling_url: resumable.polling_url });
+    // A job that failed, was cancelled or expired before completing is not billed. A job that
+    // completed and then could not be downloaded (410: the output expired) was billed.
+    const billed = completed ? (typeof completed.usage?.cost === "number" ? completed.usage.cost : null) : 0;
     Object.assign(cell, terminal
-      ? { status: "failed", cost_usd: 0, cost_estimated: false, error: message(err), wall_time_s: seconds(started) }
+      ? { status: "failed", cost_usd: billed ?? perClip, cost_estimated: billed === null, error: completed ? `${message(err)} The job finished and was billed, but its clip could not be downloaded.` : message(err), wall_time_s: seconds(started) }
       : { status: "submitted", error: `${message(err)} Still at OpenRouter: run again to collect it without paying again.`, wall_time_s: seconds(started) });
   }
   await opts.save();

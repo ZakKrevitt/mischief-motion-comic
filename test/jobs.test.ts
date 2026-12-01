@@ -10,12 +10,15 @@ import { runCells, totals, type Engine, type JobCell } from "../src/app/jobs.ts"
 const settings = { duration: 3 as const, resolution: "480p" as const };
 const job = (id: string, extra: Partial<VideoJob> = {}): VideoJob => ({ id, polling_url: `https://openrouter.ai/api/v1/videos/${id}`, status: "pending", ...extra });
 
+/** Reported cost for j1, none for the rest. */
+const n2 = (j: VideoJob) => (j.id === "j1" ? { cost: 0.015 } : undefined);
+
 function cells(n: number): JobCell[] {
   return Array.from({ length: n }, (_, i) => ({ id: `c${i + 1}`, prompt: "breathe", status: "planned" as const }));
 }
 
 /** A fake engine. submitFn decides what each submit does; poll completes the job with a cost. */
-function engine(submitFn: (n: number) => VideoJob | Error, pollFn?: (j: VideoJob) => VideoJob | Error) {
+function engine(submitFn: (n: number) => VideoJob | Error, pollFn?: (j: VideoJob) => VideoJob | Error, downloadFn?: () => Error) {
   const calls = { submits: 0, polls: [] as string[] };
   const e: Engine = {
     async submit() {
@@ -31,6 +34,7 @@ function engine(submitFn: (n: number) => VideoJob | Error, pollFn?: (j: VideoJob
       return r;
     },
     async download() {
+      if (downloadFn) throw downloadFn();
       return new Uint8Array([0, 0, 0, 24]);
     },
   };
@@ -82,6 +86,29 @@ test("a job that ends failed is free and terminal", async () => {
   await run(list, e);
   assert.equal(list[0]!.status, "failed");
   assert.equal(list[0]!.cost_usd, 0);
+});
+
+test("a completed job whose download is gone is failed but still counted as spent", async () => {
+  const list = cells(2);
+  const { e } = engine((n) => job(`j${n}`), (j) => ({ ...j, status: "completed", usage: n2(j) }), () => new MischiefError("Gone", 410, undefined, undefined, "download"));
+  await run(list, e);
+  assert.ok(list.every((c) => c.status === "failed" && /billed/.test(c.error ?? "")));
+  assert.equal(list[0]!.cost_usd, 0.015);
+  assert.equal(list[0]!.cost_estimated, false);
+  assert.equal(list[1]!.cost_usd, 0.015, "no reported cost: counted at the estimate");
+  assert.equal(list[1]!.cost_estimated, true);
+  assert.equal(totals(list, settings).spentUsd, 0.03);
+});
+
+test("a download network error after completion stays submitted and is collected next run", async () => {
+  const list = cells(1);
+  const { e } = engine(() => job("j1"), undefined, () => new MischiefError("fetch failed", undefined, undefined, undefined, "download"));
+  await run(list, e);
+  assert.equal(list[0]!.status, "submitted");
+  const again = engine(() => job("never"));
+  await run(list, again.e);
+  assert.equal(again.calls.submits, 0);
+  assert.equal(list[0]!.status, "done");
 });
 
 test("a 4xx at submit leaves the cell planned and free", async () => {
