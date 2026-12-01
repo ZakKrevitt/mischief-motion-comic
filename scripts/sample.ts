@@ -27,7 +27,7 @@ if (existsSync(join(dir, "panels.jpg"))) await cp(join(dir, "panels.jpg"), join(
 await cp(join(dir, "comic.json"), join(out, "comic.json"));
 for (const p of c.panels) {
   if (p.status !== "done" || !p.clip || !p.fit) continue;
-  cropToPanel(join(dir, p.clip), join(out, `${p.id}.gif`), p.fit, 400);
+  cropToPanel(join(dir, p.clip), join(out, `${p.id}.gif`), p.fit, 360);
   console.log(`  ${join(out, `${p.id}.gif`)}`);
 }
 console.log(`Sample in ${out}/: open reader/index.html.`);

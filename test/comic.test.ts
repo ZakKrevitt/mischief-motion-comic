@@ -142,7 +142,7 @@ test("the reader crops each clip back to its panel and shows art where there is 
   const { dir, c } = await fresh();
   const { e } = engine();
   await runComic(dir, c, { panels: selectPanels(c, "2"), engine: e });
-  c.panels[1]!.balloons = [{ text: "Is that </script><b>the tower?", x: 8, y: 6 }, { text: "Yes.", x: 50, y: 70, delay: 3 }, { text: "Go.", x: 50, y: 80 }];
+  c.panels[1]!.balloons = [{ text: "Is that </script><b>the tower?", x: 8, y: 6 }, { text: "Yes.", x: 50, y: 70, delay: 3 }, { text: "Go. That's $& and $' now.", x: 50, y: 80 }];
   const data = readerData(c);
   assert.equal(data.panels[0]!.clip, null);
   const p2 = data.panels[1]!;
@@ -155,6 +155,8 @@ test("the reader crops each clip back to its panel and shows art where there is 
   const html = await readFile(join(out, "index.html"), "utf8");
   assert.ok(!html.includes("</script><b>"), "balloon text cannot close the data script");
   assert.ok(html.includes("\\u003c/script>"));
+  assert.ok(!html.includes("{{title}}"), "every title placeholder is filled");
+  assert.ok(html.includes("That's $& and $' now."), "a $ pattern in a balloon stays as text");
   for (const f of ["reader.js", "reader.css", "fonts/bricolage-600.woff2", "art/p1.jpg", "art/p3.jpg", "clips/p2.mp4"]) assert.ok(existsSync(join(out, f)), f);
   assert.ok(!existsSync(join(out, "clips", "p1.mp4")));
 });

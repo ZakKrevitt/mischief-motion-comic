@@ -271,7 +271,7 @@ export function cropToPanel(clip: string, output: string, fit: Box, gifWidth?: n
   const even = (n: number) => Math.max(2, Math.floor(n / 2) * 2);
   const crop = `crop=${even(fit.w * sx)}:${even(fit.h * sy)}:${Math.round(fit.x * sx)}:${Math.round(fit.y * sy)}`;
   if (gifWidth) {
-    ffmpeg(["-i", clip, "-filter_complex", `${crop},fps=12,scale=${gifWidth}:-2:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4`, "-loop", "0", output]);
+    ffmpeg(["-i", clip, "-filter_complex", `${crop},fps=10,scale=${gifWidth}:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle`, "-loop", "0", output]);
   } else {
     ffmpeg(["-i", clip, "-vf", crop, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-movflags", "+faststart", output]);
   }

@@ -75,8 +75,9 @@ export async function buildReader(dir: string, c: Comic): Promise<string> {
   for (const f of ["reader.css", "reader.js"]) await copyFile(join(TEMPLATE, f), join(out, f));
   for (const f of ["bricolage-400.woff2", "bricolage-600.woff2"]) await copyFile(join(FONTS, f), join(out, "fonts", f));
   const html = (await readFile(join(TEMPLATE, "index.html"), "utf8"))
-    .replace("{{title}}", escapeHtml(titleCase(c.name)))
-    .replace("{{data}}", JSON.stringify(data).replace(/</g, "\\u003c"));
+    // Functions, not strings, as replacements: a "$&" or "$'" in a balloon is text, not a pattern.
+    .replaceAll("{{title}}", () => escapeHtml(titleCase(c.name)))
+    .replace("{{data}}", () => JSON.stringify(data).replace(/</g, "\\u003c"));
   await writeFile(join(out, "index.html"), html);
   return out;
 }

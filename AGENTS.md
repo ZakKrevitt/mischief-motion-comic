@@ -54,7 +54,7 @@ Every panel has one explicit state, saved in `comic.json` after every change (te
 
 - A submit rejected with a 4xx is free: the panel stays `planned` with the error.
 - A submit that got a 5xx or network error may have started a job with no id we know, so the panel is `failed` with the price-table estimate as its cost and a pointer to https://openrouter.ai/activity. The total counts it.
-- After submit, only a terminal job state (failed, cancelled, expired, or a 410 on download) fails a panel, at no cost. Any other error (timeout, 429, 5xx) leaves it `submitted` for the next run to poll.
+- After submit, only a terminal job state (failed, cancelled, expired, or a 410 on download) fails a panel. A job that failed before completing costs nothing; one that completed and then could not be downloaded was billed, so it keeps its reported cost (or the estimate, marked estimated). Any other error (timeout, 429, 5xx) leaves it `submitted` for the next run to poll.
 - `runCells` runs three at a time and feeds every outcome to the client's `createBatchGuard()`. It stops at the first 401, 402, 403 or missing key, after 3 submits in a row that failed with a 5xx, network error or 429, or after 5 submits that may have been billed.
 - `preparePanels` rebuilds the crop, canvas, fit and prompt of every panel that is `planned` or `failed`, so hand edits to `comic.json` apply. It never touches a `submitted` or `done` panel: its clip belongs to the art and prompt it was made from.
 - The CLI prints each panel's cost (reported, or the estimate marked "estimated") and wall time, then the comic's total. Real runs append a line to `media/runs.jsonl`.
@@ -97,6 +97,7 @@ Every panel has one explicit state, saved in `comic.json` after every change (te
 ## What broke or surprised
 
 - The first sample (a desert page, since replaced) had panel 1 ask for "push" and "the cloak flaps in the wind". mischief walked the wanderer toward the camera and out of the frame instead, so the reader holds a last frame that is mostly cloak. The line art itself held in the frames checked (start, middle, end): lines stayed clean and the flat colour stayed flat. Name the moving part, not the person, and use `still` when the figure must stay in place.
+- The second sample (the otter courier) applied that: panel 3 used `still` and named the rain and the steam. Both moved and the otter held still, at the same $0.015.
 
 - The first reader design used a cream page, which the Impeccable detector flagged as a reflex choice. A dark reading room suits a guided view better: the panel is the only colour on screen.
 - A generated still from the living-portraits kit came back with black letterbox bars painted inside the frame. A comic page with bars would split as one big panel, so pages are trimmed first, and page prompts ask for no bars without the full-bleed line (which would fight the gutters).
