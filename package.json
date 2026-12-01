@@ -1,0 +1,27 @@
+{
+  "name": "mischief-motion-comic",
+  "version": "0.1.0",
+  "description": "A motion comic maker on tbc/mischief-1 via OpenRouter: a comic page becomes one short clip per panel, read in a static HTML reader with the lettering on top.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "comic": "tsx scripts/comic.ts",
+    "reader": "tsx scripts/reader.ts",
+    "clean": "tsx scripts/clean.ts",
+    "still": "tsx scripts/still.ts",
+    "sample": "tsx scripts/sample.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check-keys": "bash scripts/check-keys.sh",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

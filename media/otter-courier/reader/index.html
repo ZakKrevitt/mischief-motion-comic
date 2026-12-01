@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Otter courier</title>
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <main class="reader">
+    <h1 class="visually-hidden">Otter courier</h1>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <nav class="controls" aria-label="Panels">
+      <button type="button" id="prev">Previous</button>
+      <p class="count" id="count"></p>
+      <button type="button" id="next">Next</button>
+    </nav>
+    <p class="note" id="offline" hidden>Offline placeholders: these clips are not mischief output.</p>
+  </main>
+  <script id="comic" type="application/json">{"title":"otter-courier","offline":false,"panels":[{"id":"p1","art":"art/p1.jpg","clip":null,"aspect":1.507,"video":null,"balloons":[{"text":"Last delivery of the day.","x":3,"y":5,"w":34,"kind":"caption","tail":"left","delay":0.8}]},{"id":"p2","art":"art/p2.jpg","clip":null,"aspect":0.713,"video":null,"balloons":[{"text":"Keep it dry, keep it dry...","x":6,"y":6,"w":60,"kind":"thought","tail":"left","delay":0.8}]},{"id":"p3","art":"art/p3.jpg","clip":"clips/p3.mp4","aspect":0.772,"video":{"width":230.216,"height":100,"left":-65.108,"top":0},"balloons":[{"text":"Just in time for tea.","x":8,"y":8,"w":56,"kind":"speech","tail":"left","delay":0.8}]}]}</script>
+  <script src="reader.js"></script>
+</body>
+</html>

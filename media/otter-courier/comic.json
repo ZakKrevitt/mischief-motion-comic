@@ -1,0 +1,122 @@
+{
+  "model": "tbc/mischief-1",
+  "name": "otter-courier",
+  "duration": 3,
+  "resolution": "480p",
+  "fill": "blur",
+  "offline": false,
+  "created_at": "2026-12-01T07:23:45.937Z",
+  "panels": [
+    {
+      "id": "p1",
+      "source": "page.jpg",
+      "camera": "push",
+      "action": "",
+      "balloons": [
+        {
+          "text": "Last delivery of the day.",
+          "x": 3,
+          "y": 5,
+          "w": 34,
+          "kind": "caption"
+        }
+      ],
+      "prompt": "The camera pushes in slowly and gently. One small motion: cloth and hair stir in a light wind. Keep the drawing's ink linework and flat colours as they are. No new characters, no text.",
+      "status": "planned",
+      "box": {
+        "x": 14,
+        "y": 16,
+        "w": 868,
+        "h": 576
+      },
+      "art": "panels/p1.png",
+      "size": {
+        "width": 868,
+        "height": 576
+      },
+      "canvas": "canvas/p1.png",
+      "fit": {
+        "x": 98,
+        "y": 0,
+        "w": 1085,
+        "h": 720
+      }
+    },
+    {
+      "id": "p2",
+      "source": "page.jpg",
+      "camera": "push",
+      "action": "",
+      "balloons": [
+        {
+          "text": "Keep it dry, keep it dry...",
+          "x": 6,
+          "y": 6,
+          "w": 60,
+          "kind": "thought"
+        }
+      ],
+      "prompt": "The camera pushes in slowly and gently. One small motion: cloth and hair stir in a light wind. Keep the drawing's ink linework and flat colours as they are. No new characters, no text.",
+      "status": "planned",
+      "box": {
+        "x": 14,
+        "y": 606,
+        "w": 413,
+        "h": 578
+      },
+      "art": "panels/p2.png",
+      "size": {
+        "width": 412,
+        "height": 578
+      },
+      "canvas": "canvas/p2.png",
+      "fit": {
+        "x": 384,
+        "y": 0,
+        "w": 513,
+        "h": 720
+      }
+    },
+    {
+      "id": "p3",
+      "source": "page.jpg",
+      "camera": "still",
+      "action": "rain falls steadily past the edge of the awning and steam rises from the tea cup; the otter stays where it is",
+      "balloons": [
+        {
+          "text": "Just in time for tea.",
+          "x": 8,
+          "y": 8,
+          "w": 56,
+          "tail": "left"
+        }
+      ],
+      "prompt": "The camera stays completely still. Rain falls steadily past the edge of the awning and steam rises from the tea cup; the otter stays where it is. Keep the drawing's ink linework and flat colours as they are. No new characters, no text.",
+      "status": "done",
+      "box": {
+        "x": 436,
+        "y": 606,
+        "w": 446,
+        "h": 578
+      },
+      "art": "panels/p3.png",
+      "size": {
+        "width": 446,
+        "height": 578
+      },
+      "canvas": "canvas/p3.png",
+      "fit": {
+        "x": 362,
+        "y": 0,
+        "w": 556,
+        "h": 720
+      },
+      "job_id": "gen-vid-1796109831-jYZESfww0QTRNJv2uBGW",
+      "polling_url": "https://openrouter.ai/api/v1/videos/gen-vid-1796109831-jYZESfww0QTRNJv2uBGW",
+      "cost_usd": 0.015,
+      "cost_estimated": false,
+      "clip": "clips/p3.mp4",
+      "wall_time_s": 21.5
+    }
+  ]
+}
