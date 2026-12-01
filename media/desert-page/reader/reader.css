@@ -1,0 +1,144 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Guided view: a dark reading room, so the panel is the only colour on screen. Balloons
+   are white paper with ink borders, like the lettering on a printed page. */
+:root {
+  --room: #121316;
+  --text: #ecebe6;
+  --text-2: #a3a29c;
+  --ink: #16171a;
+  --balloon: #fffefa;
+  --rule: 2px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--room);
+  color: var(--text);
+  font: 400 17px/1.4 "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+.reader {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px 16px 20px;
+}
+
+.stage {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  /* Room for the controls under the panel. */
+  height: calc(100dvh - 150px);
+  touch-action: pan-y;
+}
+
+.panel {
+  position: relative;
+  margin: 0;
+  aspect-ratio: var(--aspect);
+  /* As big as fits, keeping the panel's own shape. */
+  width: min(100%, calc((100dvh - 150px) * var(--aspect)));
+  max-height: 100%;
+  overflow: hidden;
+  border: var(--rule) solid #000;
+  background: #000;
+  cursor: pointer;
+  user-select: none;
+  container-type: inline-size;
+}
+.art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.clip { position: absolute; max-width: none; display: block; opacity: 0; transition: opacity 200ms ease-out; }
+.panel.playing .clip { opacity: 1; }
+
+.balloon {
+  position: absolute;
+  margin: 0;
+  padding: 0.55em 0.8em;
+  background: var(--balloon);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-size: clamp(13px, 3.1cqi, 22px);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  animation: appear 260ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay) forwards;
+}
+.balloon.speech, .balloon.thought { border-radius: 1.4em; }
+.balloon.thought { border-style: dotted; border-width: 3px; }
+.balloon.caption { border-radius: 0; text-align: left; font-weight: 400; background: #f6e7b8; }
+/* The tail: a small ink triangle under the balloon, pointing at the speaker. */
+.balloon.tail-left::after, .balloon.tail-right::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  width: 0;
+  height: 0;
+  border-top: 14px solid var(--ink);
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+}
+.balloon.tail-left::after { left: 22%; }
+.balloon.tail-right::after { right: 22%; }
+@keyframes appear { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+
+.play {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--balloon);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.controls { display: flex; align-items: center; gap: 20px; }
+.controls button {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid #4a4b50;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .controls button:hover:not(:disabled) { border-color: var(--text); }
+}
+.controls button:disabled { opacity: 0.35; cursor: default; }
+.count { margin: 0; min-width: 6ch; text-align: center; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.note { margin: 0; color: var(--text-2); font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .balloon { animation: none; opacity: 1; }
+  .clip { transition: none; }
+}
