@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+media/probe/
+*.log
+.DS_Store
+media/runs/
+# Comics in progress stay local; npm run sample copies a finished one into media/<name>/.
+media/comics/

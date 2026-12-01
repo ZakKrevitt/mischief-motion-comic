@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <main class="reader">
+    <h1 class="visually-hidden">{{title}}</h1>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <nav class="controls" aria-label="Panels">
+      <button type="button" id="prev">Previous</button>
+      <p class="count" id="count"></p>
+      <button type="button" id="next">Next</button>
+    </nav>
+    <p class="note" id="offline" hidden>Offline placeholders: these clips are not mischief output.</p>
+  </main>
+  <script id="comic" type="application/json">{{data}}</script>
+  <script src="reader.js"></script>
+</body>
+</html>
