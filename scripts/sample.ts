@@ -2,7 +2,7 @@
  * Copies a finished comic into media/<name>/ for the README: the reader, the page with its
  * boxes, comic.json, and each animated panel as a GIF cropped to the panel's shape.
  *
- *   npm run sample -- desert-page
+ *   npm run sample -- otter-courier
  */
 
 import { existsSync } from "node:fs";

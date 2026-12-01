@@ -54,7 +54,7 @@ open media/comics/page/reader/index.html          # or double-click it
 
 No key yet? Add `--offline`: every step runs with free placeholder clips (a slow zoom on each panel), marked offline in the reader, so you can check the split and the reader. Nothing is sent to OpenRouter.
 
-No page yet? `npm run still -- --name desert-page --prompt-file prompts/desert-page.txt` draws a three-panel page with an image model (one paid call, roughly $0.15), saved in `samples/` as whatever format the model returns. Use only comics you made or have rights to.
+No page yet? `npm run still -- --name otter-courier --prompt-file prompts/otter-courier.txt` draws a three-panel page with an image model (one paid call, roughly $0.15), saved in `samples/` as whatever format the model returns. Use only comics you made or have rights to.
 
 ## Fix the split, set the motion, add the lettering
 

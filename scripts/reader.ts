@@ -2,7 +2,7 @@
  * Rebuilds a comic's reader from comic.json, without generating anything. Free.
  * Run it after editing balloons, or to pick up clips from a run that was interrupted.
  *
- *   npm run reader -- desert-page
+ *   npm run reader -- otter-courier
  */
 
 import { existsSync } from "node:fs";

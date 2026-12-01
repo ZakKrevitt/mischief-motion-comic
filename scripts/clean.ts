@@ -3,7 +3,7 @@
  * art (it warps text). Writes panels/<id>-clean.<ext> and points the panel's `clean` at it.
  * Retype the text as balloons in comic.json; the reader draws them on top.
  *
- *   npm run clean -- desert-page --panels 2,3
+ *   npm run clean -- otter-courier --panels 2,3
  *
  * One paid image call per panel (google/gemini-3-pro-image-preview by default, roughly $0.15
  * each); the reported cost is printed. Panels that already have a clip are skipped: their

@@ -1,11 +1,11 @@
 /**
  * A comic page (or one image per panel) -> one short clip per panel -> a static reader.
  *
- *   npm run comic -- samples/desert-page.jpg --dry-run       split the page, show the panels and the price, nothing sent
- *   npm run comic -- samples/desert-page.jpg                 one 3 s 480p clip per panel ($0.015 each), then the reader
- *   npm run comic -- --name desert-page --panels 1           resume, and send only panel 1
+ *   npm run comic -- samples/otter-courier.jpg --dry-run       split the page, show the panels and the price, nothing sent
+ *   npm run comic -- samples/otter-courier.jpg                 one 3 s 480p clip per panel ($0.015 each), then the reader
+ *   npm run comic -- --name otter-courier --panels 1           resume, and send only panel 1
  *   npm run comic -- p1.png p2.png p3.png --name my-comic    separate panel images, in reading order
- *   npm run comic -- samples/desert-page.jpg --offline       free placeholders, no key needed
+ *   npm run comic -- samples/otter-courier.jpg --offline       free placeholders, no key needed
  *
  * Options: --name (folder name, default from the file), --panels 1,3 (only these panels),
  * --fill blur|#rrggbb (how the 16:9 canvas is filled), --duration 3|5, --resolution 480p|720p,

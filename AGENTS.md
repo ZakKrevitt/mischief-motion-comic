@@ -96,7 +96,7 @@ Every panel has one explicit state, saved in `comic.json` after every change (te
 
 ## What broke or surprised
 
-- The sample's panel 1 asked for "push" and "the cloak flaps in the wind". mischief walked the wanderer toward the camera and out of the frame instead, so the reader holds a last frame that is mostly cloak. The line art itself held in the frames checked (start, middle, end): lines stayed clean and the flat colour stayed flat. Name the moving part, not the person, and use `still` when the figure must stay in place.
+- The first sample (a desert page, since replaced) had panel 1 ask for "push" and "the cloak flaps in the wind". mischief walked the wanderer toward the camera and out of the frame instead, so the reader holds a last frame that is mostly cloak. The line art itself held in the frames checked (start, middle, end): lines stayed clean and the flat colour stayed flat. Name the moving part, not the person, and use `still` when the figure must stay in place.
 
 - The first reader design used a cream page, which the Impeccable detector flagged as a reflex choice. A dark reading room suits a guided view better: the panel is the only colour on screen.
 - A generated still from the living-portraits kit came back with black letterbox bars painted inside the frame. A comic page with bars would split as one big panel, so pages are trimmed first, and page prompts ask for no bars without the full-bleed line (which would fight the gutters).

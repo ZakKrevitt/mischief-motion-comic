@@ -1,7 +1,7 @@
 /**
  * Makes a comic page from a prompt and saves it to samples/, with the prompt beside it.
  *
- *   npm run still -- --name desert-page --prompt-file prompts/desert-page.txt
+ *   npm run still -- --name otter-courier --prompt-file prompts/otter-courier.txt
  *   npm run still -- --name my-page --prompt "A comic page with three panels ..." --aspect 2:3
  *
  * One paid image call (google/gemini-3-pro-image-preview by default, roughly $0.15). Check
@@ -27,7 +27,7 @@ const { values } = parseArgs({
 });
 const prompt = values.prompt ?? (values["prompt-file"] ? (await readFile(values["prompt-file"], "utf8")).trim() : undefined);
 if (!prompt) {
-  console.error('Usage: npm run still -- --name desert-page --prompt "..."  (or --prompt-file path.txt)');
+  console.error('Usage: npm run still -- --name otter-courier --prompt "..."  (or --prompt-file path.txt)');
   process.exit(1);
 }
 if (!ASPECT_RATIOS.includes(values.aspect as AspectRatio)) {
