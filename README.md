@@ -2,6 +2,14 @@
 
 A comic page becomes a motion comic: the page is split into panels along its gutters, each panel becomes a 3 second clip, and a static reader plays them in reading order, each clip cropped back to its panel's shape, with the speech balloons drawn on top as text. Click, tap, swipe or use the arrow keys to turn. Built on [tbc/mischief-1](https://openrouter.ai/tbc/mischief-1) through OpenRouter.
 
+![Panel 1 of a ligne claire desert comic: a cloaked wanderer in a gas mask walks along a dune toward a white megastructure, a small robot behind](media/desert-page/p1.gif)
+
+The sample: one generated three-panel page ([page](samples/desert-page.jpg), [the split](media/desert-page/panels.jpg)), with panel 1 animated as one 3 s 480p clip for $0.015 and 20 s of wall time (`media/runs.jsonl`). Panels 2 and 3 were left as still art to keep the demo cheap. The splitter found all three panels on the first try. Open [the reader](media/desert-page/reader/index.html) from a clone to page through it with the balloons.
+
+![The reader on a dark screen: panel 1 at its own shape, a caption box reading "Day forty. The tower has not moved.", and Previous, 1 of 3, Next below](media/desert-page/reader.jpg)
+
+What the clip shows about mischief on line art: the ink lines and flat colours held up well, but the action ("the cloak flaps in the wind") became the wanderer walking toward the camera and out of the frame, so the held last frame is a close-up of the cloak. For panels where the figure must stay put, use `"camera": "still"` and an action that names a part, not the person (for example "the cloak's hem flaps").
+
 ## Copy for AI
 
 ```text
