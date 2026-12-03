@@ -143,7 +143,6 @@ src/app/still.ts       a page from a prompt, or lettering removed from a panel (
 scripts/               comic, reader, clean, still and sample commands
 prompts/               the prompt for the sample page
 AGENTS.md              for coding agents: API facts, states, rules, how to extend
-DESIGN.md              the reader's design brief
 ```
 
 ## Keys
