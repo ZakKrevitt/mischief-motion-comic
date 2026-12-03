@@ -232,7 +232,7 @@ export function selectPanels(c: Comic, list?: string): Panel[] {
   if (!list) return c.panels;
   const ids = list.split(",").map((s) => s.trim()).filter(Boolean).map((s) => (/^\d+$/.test(s) ? `p${s}` : s));
   const picked = ids.map((id) => c.panels.find((p) => p.id === id) ?? fail(`No panel ${id}. This comic has ${c.panels.map((p) => p.id).join(", ")}.`));
-  return picked;
+  return [...new Set(picked)];
 }
 
 export function plan(c: Comic, panels: Panel[] = c.panels, retryFailed = false) {

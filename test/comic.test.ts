@@ -173,3 +173,10 @@ test("a panel added by hand needs only an id and a box", async () => {
   assert.deepEqual(p4.size, { width: 400, height: 250 });
   assert.match(p4.prompt, /pushes in/);
 });
+
+
+test("repeated numeric and named panel selections submit each panel once", async () => {
+  const { dir, c } = await fresh();
+  const selected = selectPanels(c, "1,1,p1,2,p2");
+  assert.deepEqual(selected.map((p) => p.id), ["p1", "p2"]);
+});

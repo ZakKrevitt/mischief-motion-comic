@@ -8,3 +8,4 @@ media/probe/
 media/runs/
 # Comics in progress stay local; npm run sample copies a finished one into media/<name>/.
 media/comics/
+/node_modules
